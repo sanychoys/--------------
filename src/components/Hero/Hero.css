@@ -22,7 +22,7 @@
   --specs-row-item-padding: 18px;
   --specs-row-gap: 16px;
   --ground-line-gap: clamp(16px, 2.7vw, 35px);
-  --ground-line-y: calc(64.75% + var(--ground-line-gap) - clamp(20px, 2.2vw, 34px));
+  --ground-line-y: calc(64.75% + var(--ground-line-gap) - clamp(14px, 1.8vw, 28px));
   --specs-ground-anchor-y: calc(64.75% + var(--ground-line-gap));
   --specs-ground-gap: clamp(18px, 2.2vw, 34px);
   --hero-responsive-min-height: calc(100vh - 58px);
@@ -232,7 +232,7 @@
   width: 82%;
   top: var(--ground-line-y);
   bottom: auto;
-  height: clamp(12px, 1.8vw, 26px);
+  height: clamp(14px, 2.05vw, 30px);
   background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16) 48%, transparent 78%);
   filter: blur(clamp(10px, 1.65vw, 22px));
   opacity: 0;
@@ -351,12 +351,12 @@
   left: 4%;
   right: 4%;
   top: 50%;
-  height: clamp(12px, 1.8vw, 26px);
+  height: clamp(14px, 2.05vw, 30px);
   transform: translateY(-50%);
   border-radius: 999px;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.18) 48%, transparent 78%);
-  filter: blur(clamp(10px, 1.65vw, 22px));
-  opacity: 0.78;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24) 48%, transparent 80%);
+  filter: blur(clamp(11px, 1.75vw, 24px));
+  opacity: 0.88;
   animation: groundShadowBreathe 4.2s ease-in-out 2.1s infinite;
 }
 

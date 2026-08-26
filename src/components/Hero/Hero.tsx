@@ -124,11 +124,10 @@ export default function Hero() {
       // must scale with the current car size so it does not drift away on narrower layouts.
       const groundLineGap = Math.round(clampValue(16, carWidth * 0.027, 35))
       const groundLineAnchorY = Math.round(carHeight * 0.6475 + groundLineGap)
-      // Raise only the shadow/line layer everywhere, without moving the car or specs.
-      // A base raise works on desktop, and a small extra raise keeps the effect attached
-      // to the car on narrower layouts without touching the existing responsive logic.
-      const groundLineBaseRaise = clampValue(20, carWidth * 0.022, 34)
-      const groundLineNarrowRaise = clampValue(0, (1100 - carWidth) * 0.06, 22)
+      // Keep the shadow/line attached to the car, but place it a little lower than v43
+      // so it reads as a real ground shadow under the vehicle instead of floating too high.
+      const groundLineBaseRaise = clampValue(14, carWidth * 0.018, 28)
+      const groundLineNarrowRaise = clampValue(0, (1100 - carWidth) * 0.052, 18)
       const groundLineRaise = Math.round(groundLineBaseRaise + groundLineNarrowRaise)
       const groundLineY = groundLineAnchorY - groundLineRaise
 
