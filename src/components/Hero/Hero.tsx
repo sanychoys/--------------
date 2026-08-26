@@ -126,7 +126,7 @@ export default function Hero() {
       const groundLineY = Math.round(carHeight * 0.6475 + groundLineGap)
 
       const groundEffectHeight = Math.round(clampValue(22, heroWidth * 0.032, 44))
-      const specsGroundGap = Math.round(clampValue(18, heroWidth * 0.022, 34))
+      const specsGroundGap = Math.round(clampValue(28, heroWidth * 0.024, 46))
       const panelBottomSafe = Math.round(clampValue(36, heroWidth * 0.026, 72))
 
       hero.style.setProperty('--car-left', `${Math.round(carLeft)}px`)
