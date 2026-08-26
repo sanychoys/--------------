@@ -287,11 +287,24 @@ export default function Hero() {
     const img = bodyRef.current
     if (!img) return
 
+    // Mobile browsers can aggressively drop large GPU/canvas layers after an animation
+    // finishes. The alpha canvas is only needed for precise desktop hover detection,
+    // so we skip that expensive copy on touch devices and keep the car body as a plain image.
+    const canUsePreciseHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (!canUsePreciseHover) {
+      alphaCanvasRef.current = null
+      setBodyReady(true)
+      return
+    }
+
     const canvas = document.createElement('canvas')
     canvas.width = img.naturalWidth
     canvas.height = img.naturalHeight
-    const context = canvas.getContext('2d')
-    if (!context) return
+    const context = canvas.getContext('2d', { willReadFrequently: true })
+    if (!context) {
+      setBodyReady(true)
+      return
+    }
 
     context.drawImage(img, 0, 0)
     alphaCanvasRef.current = canvas
@@ -365,7 +378,17 @@ export default function Hero() {
             onMouseMove={handleCarMove}
             onMouseLeave={() => setCarHovered(false)}
           >
-            <img className="car-body" ref={bodyRef} onLoad={handleBodyLoad} src={carBody} alt="Audi RS car body" />
+            <img
+              className="car-body"
+              ref={bodyRef}
+              onLoad={handleBodyLoad}
+              src={carBody}
+              alt="Audi RS car body"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              draggable={false}
+            />
             <div className={`car-light-sweep ${carHovered ? 'car-light-sweep-active' : ''}`} />
           </div>
           <div className={`wheel wheel-front ${carMoving ? 'wheel-active' : 'wheel-stop'}`}>
