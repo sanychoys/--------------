@@ -123,7 +123,14 @@ export default function Hero() {
       // The ground line/shadow should keep the same desktop placement, but the gap
       // must scale with the current car size so it does not drift away on narrower layouts.
       const groundLineGap = Math.round(clampValue(16, carWidth * 0.027, 35))
-      const groundLineY = Math.round(carHeight * 0.6475 + groundLineGap)
+      const groundLineAnchorY = Math.round(carHeight * 0.6475 + groundLineGap)
+      // Raise only the shadow/line layer everywhere, without moving the car or specs.
+      // A base raise works on desktop, and a small extra raise keeps the effect attached
+      // to the car on narrower layouts without touching the existing responsive logic.
+      const groundLineBaseRaise = clampValue(20, carWidth * 0.022, 34)
+      const groundLineNarrowRaise = clampValue(0, (1100 - carWidth) * 0.06, 22)
+      const groundLineRaise = Math.round(groundLineBaseRaise + groundLineNarrowRaise)
+      const groundLineY = groundLineAnchorY - groundLineRaise
 
       const groundEffectHeight = Math.round(clampValue(22, heroWidth * 0.032, 44))
       const specsGroundGap = Math.round(clampValue(28, heroWidth * 0.024, 46))
@@ -139,6 +146,7 @@ export default function Hero() {
       hero.style.setProperty('--car-stack-pull', `${stackedPull}px`)
       hero.style.setProperty('--ground-line-gap', `${groundLineGap}px`)
       hero.style.setProperty('--ground-line-y', `${groundLineY}px`)
+      hero.style.setProperty('--specs-ground-anchor-y', `${groundLineAnchorY}px`)
 
       const carLayerRect = carLayer.getBoundingClientRect()
       const measuredCarLeft = Math.round(carLayerRect.left - heroRect.left)
@@ -174,7 +182,7 @@ export default function Hero() {
       const sideSpecsHeight = clampValue(280, specsColumnHeight || specs.getBoundingClientRect().height, 380)
 
       const lineAndShadowBottom = carTop + groundLineY + groundEffectHeight / 2
-      const stackedSpecsBottom = carTop + groundLineY + specsGroundGap + specsRowHeight
+      const stackedSpecsBottom = carTop + groundLineAnchorY + specsGroundGap + specsRowHeight
       const sideSpecsSafeHeight = sideSpecsHeight + panelBottomSafe * 2
       const compositionFloor = clampValue(560, heroWidth * 0.42, 820)
 

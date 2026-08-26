@@ -22,7 +22,8 @@
   --specs-row-item-padding: 18px;
   --specs-row-gap: 16px;
   --ground-line-gap: clamp(16px, 2.7vw, 35px);
-  --ground-line-y: calc(64.75% + var(--ground-line-gap));
+  --ground-line-y: calc(64.75% + var(--ground-line-gap) - clamp(20px, 2.2vw, 34px));
+  --specs-ground-anchor-y: calc(64.75% + var(--ground-line-gap));
   --specs-ground-gap: clamp(18px, 2.2vw, 34px);
   --hero-responsive-min-height: calc(100vh - 58px);
 }
@@ -327,7 +328,7 @@
   position: absolute;
   left: 9%;
   right: 14%;
-  top: calc(64.75% + var(--ground-line-gap));
+  top: var(--ground-line-y);
   height: clamp(22px, 3.2vw, 44px);
   z-index: 5;
   pointer-events: none;
@@ -496,7 +497,7 @@
   position: absolute;
   left: var(--car-left);
   right: auto;
-  top: calc(var(--car-top) + var(--ground-line-y) + var(--specs-ground-gap));
+  top: calc(var(--car-top) + var(--specs-ground-anchor-y) + var(--specs-ground-gap));
   transform: none;
 }
 
@@ -508,7 +509,7 @@
   /* Keep the ground shadow/line visually attached to the car, not to the specs row.
      The flex gap already adds var(--car-gap), so this formula makes the real
      distance from the line to the stacked specs equal to --specs-ground-gap. */
-  margin-top: calc(var(--ground-line-y) - var(--car-height) + var(--specs-ground-gap) - var(--car-gap));
+  margin-top: calc(var(--specs-ground-anchor-y) - var(--car-height) + var(--specs-ground-gap) - var(--car-gap));
   width: min(var(--specs-row-width), 100%);
   max-width: 100%;
 }
