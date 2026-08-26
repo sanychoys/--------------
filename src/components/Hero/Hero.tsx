@@ -125,9 +125,9 @@ export default function Hero() {
       const groundLineGap = Math.round(clampValue(16, carWidth * 0.027, 35))
       const groundLineAnchorY = Math.round(carHeight * 0.6475 + groundLineGap)
       // Keep the shadow/line attached to the car, but place it a little lower than v43
-      // so it reads as a real ground shadow under the vehicle instead of floating too high.
-      const groundLineBaseRaise = clampValue(14, carWidth * 0.018, 28)
-      const groundLineNarrowRaise = clampValue(0, (1100 - carWidth) * 0.052, 18)
+      // so it reads as a real ground shadow under the vehicle instead of floating too high. v45 lowers it slightly more while keeping it attached to the car.
+      const groundLineBaseRaise = clampValue(8, carWidth * 0.014, 22)
+      const groundLineNarrowRaise = clampValue(0, (1100 - carWidth) * 0.044, 14)
       const groundLineRaise = Math.round(groundLineBaseRaise + groundLineNarrowRaise)
       const groundLineY = groundLineAnchorY - groundLineRaise
 

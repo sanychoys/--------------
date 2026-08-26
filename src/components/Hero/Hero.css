@@ -228,13 +228,13 @@
 
 .car-shadow {
   position: absolute;
-  left: 5%;
-  width: 82%;
+  left: 3%;
+  width: 88%;
   top: var(--ground-line-y);
   bottom: auto;
-  height: clamp(14px, 2.05vw, 30px);
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16) 48%, transparent 78%);
-  filter: blur(clamp(10px, 1.65vw, 22px));
+  height: clamp(16px, 2.25vw, 34px);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2) 50%, transparent 80%);
+  filter: blur(clamp(12px, 1.9vw, 28px));
   opacity: 0;
   border-radius: 999px;
   transform: translateY(-50%) translateZ(0);
@@ -242,7 +242,7 @@
 }
 
 .car-shadow--visible {
-  opacity: 0.82;
+  opacity: 0.88;
 }
 
 .car-light-sweep {
@@ -326,8 +326,8 @@
 
 .car-ground-effects {
   position: absolute;
-  left: 9%;
-  right: 14%;
+  left: 5%;
+  right: 9%;
   top: var(--ground-line-y);
   height: clamp(22px, 3.2vw, 44px);
   z-index: 5;
@@ -348,22 +348,22 @@
 
 .ground-soft-shadow {
   position: absolute;
-  left: 4%;
-  right: 4%;
+  left: 1%;
+  right: 1%;
   top: 50%;
-  height: clamp(14px, 2.05vw, 30px);
+  height: clamp(17px, 2.35vw, 36px);
   transform: translateY(-50%);
   border-radius: 999px;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24) 48%, transparent 80%);
-  filter: blur(clamp(11px, 1.75vw, 24px));
-  opacity: 0.88;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.3) 50%, transparent 82%);
+  filter: blur(clamp(12px, 2vw, 30px));
+  opacity: 0.94;
   animation: groundShadowBreathe 4.2s ease-in-out 2.1s infinite;
 }
 
 .ground-light-line {
   position: absolute;
-  left: 4%;
-  right: 4%;
+  left: 1%;
+  right: 1%;
   top: 50%;
   height: 1px;
   transform: translateY(-50%);
@@ -377,9 +377,9 @@
     transparent 100%
   );
   box-shadow:
-    0 0 12px rgba(255, 255, 255, 0.26),
-    0 0 28px rgba(255, 255, 255, 0.1);
-  opacity: 0.62;
+    0 0 14px rgba(255, 255, 255, 0.3),
+    0 0 34px rgba(255, 255, 255, 0.14);
+  opacity: 0.68;
   animation: groundLinePulse 3.6s ease-in-out 2.3s infinite;
 }
 
