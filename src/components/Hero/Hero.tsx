@@ -59,8 +59,7 @@ export default function Hero() {
         return Math.ceil((item as HTMLElement).getBoundingClientRect().width)
       })
 
-      // In stacked mode the specs container becomes a wide grid. For the geometry calculation
-      // we still need the width of the desktop specs column, not the whole grid width.
+
       return clampValue(200, Math.max(220, ...itemWidths), 260)
     }
 
@@ -106,8 +105,7 @@ export default function Hero() {
           carLeft = textRight + gap
         } else {
           mode = 'stacked'
-          // Do not keep shrinking the car just to preserve the horizontal specs column.
-          // In stacked mode the car receives the full safe flow width and the Hero can grow vertically.
+
           carWidth = Math.min(desktopCarWidth, flowWidthLimit)
           carLeft = paddingLeft
         }
@@ -120,19 +118,12 @@ export default function Hero() {
       const carVisualTopOffset = Math.round(carWidth * carVisualTopOffsetRatio)
       const carHeight = Math.round(carWidth * carAspectHeight)
       const stackedPull = Math.round(carVisualTopOffset * 0.78)
-      // The ground line/shadow should keep the same desktop placement, but the gap
-      // must scale with the current car size so it does not drift away on narrower layouts.
+
       const groundLineGap = Math.round(clampValue(16, carWidth * 0.027, 35))
-      const groundLineAnchorY = Math.round(carHeight * 0.6475 + groundLineGap)
-      // Keep the shadow/line attached to the car, but place it a little lower than v43
-      // so it reads as a real ground shadow under the vehicle instead of floating too high. v45 lowers it slightly more while keeping it attached to the car.
-      const groundLineBaseRaise = clampValue(8, carWidth * 0.014, 22)
-      const groundLineNarrowRaise = clampValue(0, (1100 - carWidth) * 0.044, 14)
-      const groundLineRaise = Math.round(groundLineBaseRaise + groundLineNarrowRaise)
-      const groundLineY = groundLineAnchorY - groundLineRaise
+      const groundLineY = Math.round(carHeight * 0.6475 + groundLineGap)
 
       const groundEffectHeight = Math.round(clampValue(22, heroWidth * 0.032, 44))
-      const specsGroundGap = Math.round(clampValue(28, heroWidth * 0.024, 46))
+      const specsGroundGap = Math.round(clampValue(18, heroWidth * 0.022, 34))
       const panelBottomSafe = Math.round(clampValue(36, heroWidth * 0.026, 72))
 
       hero.style.setProperty('--car-left', `${Math.round(carLeft)}px`)
@@ -145,7 +136,6 @@ export default function Hero() {
       hero.style.setProperty('--car-stack-pull', `${stackedPull}px`)
       hero.style.setProperty('--ground-line-gap', `${groundLineGap}px`)
       hero.style.setProperty('--ground-line-y', `${groundLineY}px`)
-      hero.style.setProperty('--specs-ground-anchor-y', `${groundLineAnchorY}px`)
 
       const carLayerRect = carLayer.getBoundingClientRect()
       const measuredCarLeft = Math.round(carLayerRect.left - heroRect.left)
@@ -153,9 +143,7 @@ export default function Hero() {
       const safeCarLeft = Number.isFinite(measuredCarLeft) ? measuredCarLeft : carLeft
       const safeCarWidth = Number.isFinite(measuredCarWidth) && measuredCarWidth > 0 ? measuredCarWidth : carWidth
 
-      // Prefer the desktop/right-side specs layout whenever it physically fits.
-      // The car stays untouched: the decision is based only on the current measured car edge,
-      // the Hero bounds, and the real desktop column width of the specs block.
+
       const carVisualRight = Math.round(safeCarLeft + safeCarWidth * 0.954)
       const specsSideLeft = Math.round(heroWidth - specsRight - specsWidth)
       const specsSideRight = Math.round(heroWidth - specsRight)
@@ -181,7 +169,7 @@ export default function Hero() {
       const sideSpecsHeight = clampValue(280, specsColumnHeight || specs.getBoundingClientRect().height, 380)
 
       const lineAndShadowBottom = carTop + groundLineY + groundEffectHeight / 2
-      const stackedSpecsBottom = carTop + groundLineAnchorY + specsGroundGap + specsRowHeight
+      const stackedSpecsBottom = carTop + groundLineY + specsGroundGap + specsRowHeight
       const sideSpecsSafeHeight = sideSpecsHeight + panelBottomSafe * 2
       const compositionFloor = clampValue(560, heroWidth * 0.42, 820)
 
@@ -198,9 +186,7 @@ export default function Hero() {
             specsShouldStack ? 0 : sideSpecsSafeHeight - panelBottomSafe,
           )
 
-      // The panel height is now content-driven instead of viewport-locked.
-      // This preserves a real bottom safe area under specs/ground effects, but prevents
-      // huge empty black zones on very wide or intermediate screens.
+
       const responsiveMinHeight = Math.round(Math.max(
         contentBottom + panelBottomSafe,
         compositionFloor,
@@ -294,24 +280,11 @@ export default function Hero() {
     const img = bodyRef.current
     if (!img) return
 
-    // Mobile browsers can aggressively drop large GPU/canvas layers after an animation
-    // finishes. The alpha canvas is only needed for precise desktop hover detection,
-    // so we skip that expensive copy on touch devices and keep the car body as a plain image.
-    const canUsePreciseHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    if (!canUsePreciseHover) {
-      alphaCanvasRef.current = null
-      setBodyReady(true)
-      return
-    }
-
     const canvas = document.createElement('canvas')
     canvas.width = img.naturalWidth
     canvas.height = img.naturalHeight
-    const context = canvas.getContext('2d', { willReadFrequently: true })
-    if (!context) {
-      setBodyReady(true)
-      return
-    }
+    const context = canvas.getContext('2d')
+    if (!context) return
 
     context.drawImage(img, 0, 0)
     alphaCanvasRef.current = canvas
@@ -385,17 +358,7 @@ export default function Hero() {
             onMouseMove={handleCarMove}
             onMouseLeave={() => setCarHovered(false)}
           >
-            <img
-              className="car-body"
-              ref={bodyRef}
-              onLoad={handleBodyLoad}
-              src={carBody}
-              alt="Audi RS car body"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              draggable={false}
-            />
+            <img className="car-body" ref={bodyRef} onLoad={handleBodyLoad} src={carBody} alt="Audi RS car body" />
             <div className={`car-light-sweep ${carHovered ? 'car-light-sweep-active' : ''}`} />
           </div>
           <div className={`wheel wheel-front ${carMoving ? 'wheel-active' : 'wheel-stop'}`}>

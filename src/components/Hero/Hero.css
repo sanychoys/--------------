@@ -22,8 +22,7 @@
   --specs-row-item-padding: 18px;
   --specs-row-gap: 16px;
   --ground-line-gap: clamp(16px, 2.7vw, 35px);
-  --ground-line-y: calc(64.75% + var(--ground-line-gap) - clamp(14px, 1.8vw, 28px));
-  --specs-ground-anchor-y: calc(64.75% + var(--ground-line-gap));
+  --ground-line-y: calc(64.75% + var(--ground-line-gap));
   --specs-ground-gap: clamp(18px, 2.2vw, 34px);
   --hero-responsive-min-height: calc(100vh - 58px);
 }
@@ -157,10 +156,8 @@
   height: 82.4%;
   z-index: 2;
   pointer-events: auto;
-  transform: translate3d(0, 0, 0);
+  transform: translateZ(0);
   will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 .car-body {
@@ -171,12 +168,8 @@
   bottom: 0;
   left: 0;
   z-index: 2;
-  opacity: 1;
-  animation: none;
-  display: block;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  opacity: 0.25;
+  animation: revealCar 1.2s ease 0.2s forwards;
 }
 
 .wheel {
@@ -228,13 +221,13 @@
 
 .car-shadow {
   position: absolute;
-  left: 3%;
-  width: 88%;
+  left: 5%;
+  width: 82%;
   top: var(--ground-line-y);
   bottom: auto;
-  height: clamp(16px, 2.25vw, 34px);
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2) 50%, transparent 80%);
-  filter: blur(clamp(12px, 1.9vw, 28px));
+  height: clamp(12px, 1.8vw, 26px);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16) 48%, transparent 78%);
+  filter: blur(clamp(10px, 1.65vw, 22px));
   opacity: 0;
   border-radius: 999px;
   transform: translateY(-50%) translateZ(0);
@@ -242,7 +235,7 @@
 }
 
 .car-shadow--visible {
-  opacity: 0.88;
+  opacity: 0.82;
 }
 
 .car-light-sweep {
@@ -326,9 +319,9 @@
 
 .car-ground-effects {
   position: absolute;
-  left: 5%;
-  right: 9%;
-  top: var(--ground-line-y);
+  left: 9%;
+  right: 14%;
+  top: calc(64.75% + var(--ground-line-gap));
   height: clamp(22px, 3.2vw, 44px);
   z-index: 5;
   pointer-events: none;
@@ -348,22 +341,22 @@
 
 .ground-soft-shadow {
   position: absolute;
-  left: 1%;
-  right: 1%;
+  left: 4%;
+  right: 4%;
   top: 50%;
-  height: clamp(17px, 2.35vw, 36px);
+  height: clamp(12px, 1.8vw, 26px);
   transform: translateY(-50%);
   border-radius: 999px;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.3) 50%, transparent 82%);
-  filter: blur(clamp(12px, 2vw, 30px));
-  opacity: 0.94;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.18) 48%, transparent 78%);
+  filter: blur(clamp(10px, 1.65vw, 22px));
+  opacity: 0.78;
   animation: groundShadowBreathe 4.2s ease-in-out 2.1s infinite;
 }
 
 .ground-light-line {
   position: absolute;
-  left: 1%;
-  right: 1%;
+  left: 4%;
+  right: 4%;
   top: 50%;
   height: 1px;
   transform: translateY(-50%);
@@ -377,9 +370,9 @@
     transparent 100%
   );
   box-shadow:
-    0 0 14px rgba(255, 255, 255, 0.3),
-    0 0 34px rgba(255, 255, 255, 0.14);
-  opacity: 0.68;
+    0 0 12px rgba(255, 255, 255, 0.26),
+    0 0 28px rgba(255, 255, 255, 0.1);
+  opacity: 0.62;
   animation: groundLinePulse 3.6s ease-in-out 2.3s infinite;
 }
 
@@ -497,7 +490,7 @@
   position: absolute;
   left: var(--car-left);
   right: auto;
-  top: calc(var(--car-top) + var(--specs-ground-anchor-y) + var(--specs-ground-gap));
+  top: calc(var(--car-top) + var(--ground-line-y) + var(--specs-ground-gap));
   transform: none;
 }
 
@@ -506,10 +499,7 @@
   right: auto;
   top: auto;
   transform: none;
-  /* Keep the ground shadow/line visually attached to the car, not to the specs row.
-     The flex gap already adds var(--car-gap), so this formula makes the real
-     distance from the line to the stacked specs equal to --specs-ground-gap. */
-  margin-top: calc(var(--specs-ground-anchor-y) - var(--car-height) + var(--specs-ground-gap) - var(--car-gap));
+  margin-top: calc(var(--ground-line-y) - var(--car-height));
   width: min(var(--specs-row-width), 100%);
   max-width: 100%;
 }
@@ -646,23 +636,16 @@
 }
 
 @keyframes suspensionIdle {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  25% { transform: translate3d(0, -1px, 0); }
-  50% { transform: translate3d(0, 2px, 0); }
-  75% { transform: translate3d(0, -1px, 0); }
+  0%, 100% { transform: translateY(0) translateZ(0); }
+  25% { transform: translateY(-1px) translateZ(0); }
+  50% { transform: translateY(2px) translateZ(0); }
+  75% { transform: translateY(-1px) translateZ(0); }
 }
 
 @keyframes numberPop {
   0% { transform: scale(1); }
   45% { transform: scale(1.18); }
   100% { transform: scale(1); }
-}
-
-
-@media (hover: none), (pointer: coarse) {
-  .body-suspension-active {
-    animation: none;
-  }
 }
 
 .ground-bengal-spark {

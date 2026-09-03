@@ -1,6 +1,4 @@
  .header {
-  --header-black-shape-width:42%;
-  --header-black-shape-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 58' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M22 0H100V58H0C10 51 15 35 22 0Z'/%3E%3C/svg%3E");
   width:calc(100% - 20px);
   margin-right:20px;
   height:58px;
@@ -13,17 +11,21 @@
   border-radius:34px 34px 0 0;
 }
 
-/* чёрная правая часть шапки: плавная форма вместо резкого диагонального среза */
+/* чёрная правая часть шапки */
 .header::after {
   content:"";
   position:absolute;
   right:0;
   top:0;
   height:58px;
-  width:var(--header-black-shape-width);
-  background-image:var(--header-black-shape-svg);
-  background-repeat:no-repeat;
-  background-size:100% 100%;
+  width:42%;
+  background:#000;
+  clip-path:polygon(
+    12% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
   z-index:1;
 }
 
@@ -129,21 +131,12 @@
     font-size:24px;
   }
 
-  .header {
-    /* На узких экранах форма должна уходить глубже в шапку,
-       чтобы переход в чёрный Hero выглядел как мягкая дуга, а не вертикальный срез. */
-    --header-black-shape-width:62%;
-    --header-black-shape-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 58' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M58 0H100V58H0C16 56 24 46 32 34C41 21 48 7 58 0Z'/%3E%3C/svg%3E");
+  .header::after {
+    width:35%;
   }
 }
 
-
 @media(max-width:500px){
-  .header {
-    --header-black-shape-width:70%;
-    --header-black-shape-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 58' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M62 0H100V58H0C18 56 28 47 37 34C47 20 53 8 62 0Z'/%3E%3C/svg%3E");
-  }
-
   .navigation .optional,
   .navigation a:nth-child(1),
   .navigation a:nth-child(2){
